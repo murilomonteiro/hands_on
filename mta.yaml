@@ -24,7 +24,15 @@ modules:
         properties:
           srv-url: ${default-url}
     requires:
-      []
+      - name: handson-auth
 
 resources:
-  []
+  - name: handson-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: handson-${org}-${space}
+        tenant-mode: dedicated
