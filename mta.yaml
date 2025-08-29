@@ -25,6 +25,15 @@ modules:
           srv-url: ${default-url}
     requires:
       - name: handson-auth
+      - name: handson-db
+
+  - name: handson-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: handson-db
 
 resources:
   - name: handson-auth
@@ -36,3 +45,8 @@ resources:
       config:
         xsappname: handson-${org}-${space}
         tenant-mode: dedicated
+  - name: handson-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana-trial
+      service-plan: hdi-shared
